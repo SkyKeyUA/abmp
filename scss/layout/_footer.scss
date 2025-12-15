@@ -1,0 +1,28 @@
+.footer {
+	position: fixed;
+	inset-inline: 0;
+	inset-block-end: 0;
+	z-index: 1030;
+	line-height: 1.5;
+	font-size: 0.8rem; /* 12.8/16 */
+	color: var(--color-white-01);
+}
+.footer__container {
+	padding-inline: 0 !important;
+}
+.footer__body {
+	padding-inline: 1rem;
+	background-color: var(--color-grey-80);
+	ul {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: wrap;
+	}
+	li {
+		&:not(:last-child):after {
+			content: "|";
+			margin-inline-start: 0.1875rem;
+		}
+	}
+}

@@ -1,0 +1,36 @@
+@import url("https://fonts.googleapis.com/css?family=Open+Sans:300,400,500,600,700,800,300italic,italic,500italic,600italic,700italic,800italic&display=swap");
+
+html {
+	opacity: 0;
+	transition: opacity 0.8s;
+}
+.menu-open {
+	overflow-y: scroll;
+}
+html.loaded {
+	opacity: 1;
+}
+
+body {
+	color: var(--color-black-80);
+	font-family: var(--font-family-primary);
+	background-color: var(--color-white);
+}
+.wrapper {
+	min-block-size: 100%;
+	overflow: clip;
+	display: flex;
+	flex-direction: column;
+}
+.menu-open .wrapper {
+	overflow: visible;
+}
+main {
+	flex-grow: 1;
+}
+
+[class*="__container"] {
+	max-inline-size: var(--max-size);
+	margin-inline: auto;
+	padding-inline: 1rem; /* 16/16 */
+}

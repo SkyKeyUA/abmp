@@ -1,0 +1,64 @@
+.menu {
+	position: absolute;
+	overflow: hidden;
+	z-index: 50;
+	background-color: var(--color-white);
+	inset-block-start: calc(100% + 0.125rem);
+	inset-inline-end: 0;
+	min-inline-size: 14.6875rem; /* 235/16 */
+	padding-block: 0.5rem; /* 8/16 */
+	border: 0.0625rem solid var(--color-black-20);
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		opacity 0.3s,
+		visibility 0.3s;
+	a {
+		padding-block: 0.5rem; /* 8/16 */
+		padding-inline: 1rem; /* 16/16 */
+		inline-size: 100%;
+		color: var(--color-black-60);
+		transition: background-color 0.3s;
+		line-height: 1.5;
+		&:hover {
+			background-color: var(--color-white-05);
+		}
+	}
+	ul ul li a {
+		&::before {
+			content: " - ";
+			padding-right: 0.25rem;
+		}
+	}
+}
+.icon-menu {
+	display: flex;
+	flex-direction: column;
+	gap: 0.1875rem; /* 2/16 */
+	justify-content: center;
+	align-items: center;
+	position: relative;
+	block-size: 2.375rem; /* 38/16 */
+	inline-size: 2.5rem; /* 40/16 */
+	flex-basis: 2.5rem; /* 40/16 */
+	flex-shrink: 0;
+	padding-block: 0.375rem; /* 6/16 */
+	padding-inline: 0.75rem; /* 12/16 */
+	border: 0.0625rem solid var(--color-grey-05);
+	border-radius: 0.25rem;
+	&::after,
+	&::before {
+		content: "";
+	}
+	span,
+	&::after,
+	&::before {
+		background: var(--color-black);
+		inline-size: 100%;
+		block-size: 0.125rem; /* 2/16 */
+	}
+}
+.menu-open .menu {
+	visibility: visible;
+	opacity: 1;
+}

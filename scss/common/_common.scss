@@ -1,0 +1,40 @@
+[class*="--cover"] img,
+[class*="--cover"] video {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+[class*="--contain"] img,
+[class*="--contain"] video {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+[class*="--border-block-end"] {
+	position: relative;
+	&::after {
+		content: "";
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline-start: 50%;
+		transform: translateX(-50%);
+		max-inline-size: 3rem; /* 48/16 */
+		inline-size: 100%;
+		block-size: 0.125rem; /* 2/16 */
+		background-color: var(--color-yellow);
+	}
+}
+[class*="--hover"] {
+	@media (any-hover: hover) {
+		img {
+			transition: filter 0.3s ease;
+		}
+
+		&:hover img {
+			filter: var(--hover-image);
+		}
+		&:active img {
+			filter: none;
+		}
+	}
+}
